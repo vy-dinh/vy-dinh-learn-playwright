@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playwright Practice App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Playwright Practice App</h1>
+    <p class="subtitle">A small local page for practising locators, forms and assertions.</p>
+  </header>
+
+  <main class="app-main">
+    <section class="card" aria-labelledby="login-heading">
+      <h2 id="login-heading">Sign in</h2>
+      <form id="login-form" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" data-testid="login-email">
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="At least 6 characters" data-testid="login-password">
+
+        <label class="checkbox">
+          <input id="remember" type="checkbox" data-testid="login-remember"> Remember me
+        </label>
+
+        <button type="submit" data-testid="login-submit">Sign in</button>
+        <p id="login-message" class="message" role="status" data-testid="login-message"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="todo-heading">
+      <h2 id="todo-heading">To-do list</h2>
+      <form id="todo-form">
+        <label for="todo-input" class="visually-hidden">New task</label>
+        <input id="todo-input" type="text" placeholder="What needs to be done?" data-testid="todo-input">
+        <button type="submit" data-testid="todo-add">Add</button>
+      </form>
+      <ul id="todo-list" data-testid="todo-list"></ul>
+      <p class="counter" data-testid="todo-counter"><span id="todo-count">0</span> task(s) left</p>
+    </section>
+
+    <section class="card" aria-labelledby="table-heading">
+      <h2 id="table-heading">Users</h2>
+      <label for="user-filter">Filter by role</label>
+      <select id="user-filter" data-testid="user-filter">
+        <option value="all">All</option>
+        <option value="admin">Admin</option>
+        <option value="tester">Tester</option>
+        <option value="developer">Developer</option>
+      </select>
+      <table data-testid="user-table">
+        <thead>
+          <tr><th>Name</th><th>Role</th><th>Age</th></tr>
+        </thead>
+        <tbody id="user-rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "vy-dinh-learn-playwright",
+  "version": "1.0.0",
+  "description": "Learning JavaScript, TypeScript and Playwright UI testing",
+  "homepage": "https://github.com/vy-dinh/vy-dinh-learn-playwright#readme",
+  "bugs": {
+    "url": "https://github.com/vy-dinh/vy-dinh-learn-playwright/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vy-dinh/vy-dinh-learn-playwright.git"
+  },
+  "license": "ISC",
+  "author": "Vy Dinh",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
