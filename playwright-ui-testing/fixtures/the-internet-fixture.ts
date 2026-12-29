@@ -6,6 +6,9 @@ import { MultiSelectPage } from '../page-objects/the-internet/multi-select-page'
 import { StatusCodesPage } from '../page-objects/the-internet/status-codes-page';
 import { UploadPage } from '../page-objects/the-internet/upload-page';
 
+// Fixture giúp tạo sẵn các page, để trong test không phải viết "new LoginPage(page)" nhiều lần.
+
+// Bước 1: khai báo tên và kiểu của từng page
 type Pages = {
   loginPage: LoginPage;
   checkboxesPage: CheckboxesPage;
@@ -15,7 +18,7 @@ type Pages = {
   uploadPage: UploadPage;
 };
 
-/** Extends Playwright's test so each test receives ready-made page objects. */
+// Bước 2: tạo từng page, rồi dùng use() để đưa page đó cho test
 export const test = base.extend<Pages>({
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
@@ -37,4 +40,5 @@ export const test = base.extend<Pages>({
   },
 });
 
+// Bước 3: export expect để file test chỉ cần import từ một chỗ
 export { expect } from '@playwright/test';
